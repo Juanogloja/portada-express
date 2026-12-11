@@ -9,7 +9,7 @@ const colors = {
   paper:  { a:'#fff6e7', b:'#ead8c4', ink:'#251925', accent:'#962e43', soft:'#543444' }
 };
 const font = (weight, size) => weight + ' ' + size + 'px system-ui, sans-serif';
-const titleText = () => by('title').value.trim() || 'Tu título';
+const titleText = () => by('title').value.trim() || 'Your title';
 function polygon(points, style) {
   ctx.fillStyle = style; ctx.beginPath(); ctx.moveTo(points[0][0], points[0][1]);
   for (const [x,y] of points.slice(1)) ctx.lineTo(x,y);
@@ -50,7 +50,7 @@ function draw() {
   ctx.fillStyle = p.accent; ctx.fillRect(86, 134, 125, 12);
   ctx.strokeStyle = p.accent; ctx.strokeRect(86, 83, 43, 29);
   ctx.textBaseline = 'alphabetic';
-  const normalized = title.replace(/\n{2,}/g,'\n').replace(/\s+$/,'').toLocaleUpperCase('es');
+  const normalized = title.replace(/\n{2,}/g,'\n').replace(/\s+$/,'').toLocaleUpperCase('en');
   let size = 148, lines;
   while (size >= 24) {
     ctx.font = font(900, size);
@@ -74,17 +74,17 @@ function draw() {
     wrap(subtitle, 880).forEach((line,i) => ctx.fillText(line, 86, bottom + 124 + i * 48));
   }
   ctx.fillStyle = p.accent; ctx.fillRect(86, 1238, 908, 5);
-  canvas.setAttribute('aria-label', 'Portada: ' + title + (subtitle ? '. ' + subtitle : ''));
+  canvas.setAttribute('aria-label', 'Cover: ' + title + (subtitle ? '. ' + subtitle : ''));
 }
 ['title','subtitle','palette'].forEach(id => by(id).addEventListener('input', draw));
 by('download').addEventListener('click', () => {
   canvas.toBlob(blob => {
-    if (!blob) { by('status').textContent = 'No se pudo crear el PNG.'; return; }
+    if (!blob) { by('status').textContent = 'Could not create the PNG.'; return; }
     const link = document.createElement('a'), url = URL.createObjectURL(blob);
     const name = titleText().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
-    link.href = url; link.download = (name || 'portada') + '.png'; document.body.append(link); link.click(); link.remove();
+    link.href = url; link.download = (name || 'cover') + '.png'; document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    by('status').textContent = 'PNG de 1080 × 1350 descargado.';
+    by('status').textContent = '1080 × 1350 PNG downloaded.';
   }, 'image/png');
 });
 draw();
